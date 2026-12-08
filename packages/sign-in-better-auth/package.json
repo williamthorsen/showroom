@@ -1,0 +1,28 @@
+{
+  "name": "@williamthorsen/sign-in-better-auth",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Connects a Better Auth client to the sign-in-react form",
+  "keywords": [
+    "authentication",
+    "better-auth",
+    "react",
+    "sign-in"
+  ],
+  "license": "ISC",
+  "author": "William Thorsen <william@thorsen.dev> (https://github.com/williamthorsen)",
+  "type": "module",
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "scripts": {
+    "build": ":"
+  },
+  "devDependencies": {
+    "@williamthorsen/nmr": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
