@@ -1,6 +1,7 @@
 import {
   type ComponentProps,
   type ReactElement,
+  type ReactNode,
   type Ref,
   useCallback,
   useEffect,
@@ -14,6 +15,8 @@ import { EyeIcon } from './EyeIcon.tsx';
 export interface PasswordFieldProps extends Omit<ComponentProps<'input'>, 'type'> {
   /** The field's visible label. */
   label?: string | undefined;
+  /** Helper text under the input, such as a length requirement, which names it as the input's description. */
+  description?: ReactNode;
 }
 
 const TOGGLE_LABEL = 'Show password';
@@ -24,16 +27,21 @@ const TOGGLE_LABEL = 'Show password';
  */
 export function PasswordField({
   label = 'Password',
+  description,
   name = 'password',
   autoComplete = 'current-password',
   className,
   id,
   ref,
+  'aria-describedby': ariaDescribedBy,
   ...inputProps
 }: PasswordFieldProps): ReactElement {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const tooltipId = useId();
+  const descriptionId = useId();
+  const hasDescription = description !== undefined && description !== null;
+  const describedBy = [ariaDescribedBy, hasDescription ? descriptionId : undefined].filter(Boolean).join(' ');
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isShown, setIsShown] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -79,6 +87,7 @@ export function PasswordField({
           type={isShown ? 'text' : 'password'}
           name={name}
           autoComplete={autoComplete}
+          aria-describedby={describedBy === '' ? undefined : describedBy}
         />
         <span
           className="sign-in-toggle-anchor"
@@ -105,6 +114,11 @@ export function PasswordField({
           </span>
         </span>
       </div>
+      {hasDescription && (
+        <p id={descriptionId} className="sign-in-description">
+          {description}
+        </p>
+      )}
     </div>
   );
 }

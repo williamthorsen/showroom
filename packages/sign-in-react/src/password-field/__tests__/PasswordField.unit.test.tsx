@@ -54,6 +54,29 @@ describe(PasswordField, () => {
     expect(getInput().getAttribute('autocomplete')).toBe(autoComplete);
   });
 
+  it('without a description, does not describe the input', () => {
+    renderField();
+
+    expect(getInput().hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('if description is set, renders it as the accessible description of the input', () => {
+    renderField({ description: 'At least 8 characters.' });
+
+    expect(readDescription(getInput())).toBe('At least 8 characters.');
+  });
+
+  it("keeps the caller's aria-describedby alongside the description", () => {
+    render(
+      <>
+        <p id="rules">Avoid a reused password.</p>
+        <PasswordField description="At least 8 characters." aria-describedby="rules" />
+      </>,
+    );
+
+    expect(readDescription(getInput())).toBe('Avoid a reused password. At least 8 characters.');
+  });
+
   it('passes the input element to a ref', () => {
     const ref = createRef<HTMLInputElement>();
     renderField({ ref });
@@ -94,6 +117,14 @@ describe(PasswordField, () => {
 });
 
 // region | Helpers
+
+/** Returns the text of the elements that `aria-describedby` names, joined in order. */
+function readDescription(element: HTMLElement): string {
+  return (element.getAttribute('aria-describedby') ?? '')
+    .split(' ')
+    .map((id) => document.getElementById(id)?.textContent ?? '')
+    .join(' ');
+}
 
 /** Returns the password input, found by its label. */
 function getInput(): HTMLInputElement {
