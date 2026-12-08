@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
 
+import { classifyFailure } from '#src/form-action/classifyFailure.ts';
+import { resolveMessages } from '#src/form-action/resolveMessages.ts';
+
 /** The kinds of sign-in failure that get a message of their own. */
 export type SignInFailure = (typeof SIGN_IN_FAILURES)[number];
 
@@ -21,24 +24,12 @@ export const DEFAULT_SIGN_IN_MESSAGES: SignInMessages = {
  * its `status`. A known code wins over a conflicting status.
  */
 export function classifySignInFailure(error: unknown): SignInFailure {
-  if (typeof error !== 'object' || error === null) return 'failed';
-
-  const byCode = 'code' in error && typeof error.code === 'string' ? FAILURE_BY_CODE.get(error.code) : undefined;
-  if (byCode !== undefined) return byCode;
-
-  const byStatus =
-    'status' in error && typeof error.status === 'number' ? FAILURE_BY_STATUS.get(error.status) : undefined;
-  return byStatus ?? 'failed';
+  return classifyFailure(error, FAILURE_BY_CODE, FAILURE_BY_STATUS);
 }
 
 /** Returns the default messages with each defined override in place of its default. */
-export function resolveSignInMessages(overrides: SignInMessageOverrides = {}): SignInMessages {
-  const messages = { ...DEFAULT_SIGN_IN_MESSAGES };
-  for (const failure of SIGN_IN_FAILURES) {
-    const override = overrides[failure];
-    if (override !== undefined) messages[failure] = override;
-  }
-  return messages;
+export function resolveSignInMessages(overrides?: SignInMessageOverrides): SignInMessages {
+  return resolveMessages(SIGN_IN_FAILURES, DEFAULT_SIGN_IN_MESSAGES, overrides);
 }
 
 // region | Helpers
