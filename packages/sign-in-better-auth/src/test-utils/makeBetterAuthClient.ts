@@ -6,6 +6,9 @@ export const BASE_URL = 'http://localhost:3000';
 export const EMAIL = 'ada@example.com';
 export const PASSWORD = 'correct-horse-battery';
 
+/** A client made by Better Auth's `createAuthClient` without plugins. */
+export type AuthClient = ReturnType<typeof createAuthClient>;
+
 export interface BetterAuthClientOptions {
   requireEmailVerification?: boolean | undefined;
   /** Enables password reset with a `sendResetPassword` that stores the emailed token for `lastResetToken`. */
@@ -22,7 +25,7 @@ export async function makeBetterAuthClient({
   requireEmailVerification = false,
   resetPassword = false,
   rateLimit = false,
-}: BetterAuthClientOptions = {}) {
+}: BetterAuthClientOptions = {}): Promise<{ client: AuthClient; lastResetToken: () => string | undefined }> {
   let resetToken: string | undefined;
   const auth = betterAuth({
     baseURL: BASE_URL,
