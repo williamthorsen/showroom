@@ -35,6 +35,7 @@ function App(): ReactElement {
 
       <h2>Set a new password</h2>
       <ResetPasswordForm appName="Acme" signInHref="#sign-in" navigate={logNavigation} onSubmit={preventSubmit} />
+      <ResetPasswordForm appName="Acme" isPending signInHref="#sign-in" onSubmit={preventSubmit} />
       <ResetPasswordForm
         appName="Acme"
         error="This reset link has expired or was already used. Request a new one."
