@@ -4,3 +4,9 @@ export {
   type SignInMessageOverrides,
   type SignInMessages,
 } from './sign-in/messages.ts';
+export {
+  type BetterAuthSignInClient,
+  type BetterAuthSignInProps,
+  useBetterAuthSignIn,
+  type UseBetterAuthSignInOptions,
+} from './sign-in/useBetterAuthSignIn.ts';
