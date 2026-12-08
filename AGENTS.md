@@ -10,7 +10,7 @@
 - `packages/readout` — `@williamthorsen/readout`: the result type, its redacting JSON serializer, DOM embedding, and typed renderers
 - `packages/readout-journal` — `@williamthorsen/readout-journal`: a journal of domain events derived from state transitions, and its sentence renderers
 - `packages/readout-react` — `@williamthorsen/readout-react`: React components over both: a copy button, a JSON view, the structured view of a readout, and the journal drawer
-- `packages/sign-in-better-auth` — `@williamthorsen/sign-in-better-auth`: connects a Better Auth client to the `sign-in-react` form; scaffold without code yet
+- `packages/sign-in-better-auth` — `@williamthorsen/sign-in-better-auth`: a hook that drives the `sign-in-react` form through a Better Auth client, with a message for each kind of failure
 - `packages/sign-in-react` — `@williamthorsen/sign-in-react`: a sign-in form and password field, independent of any auth service
 - `packages/tank` — `@williamthorsen/tank`: the framework-agnostic core of a site-wide balance that regenerates at a configured rate, with reserve and settle against a replaceable store; its design is in `docs/design.md`
 - `packages/tank-react` — `@williamthorsen/tank-react`: React components over `tank`: a hook that projects the balance between snapshots, a headless meter hook, and a default meter and countdown with their stylesheet
