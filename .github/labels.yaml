@@ -110,6 +110,12 @@
 - name: scope:root
   color: 00ff96
   description: ''
+- name: scope:sign-in-better-auth
+  color: 00ff96
+  description: ''
+- name: scope:sign-in-react
+  color: 00ff96
+  description: ''
 - name: scope:tank
   color: 00ff96
   description: ''
