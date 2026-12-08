@@ -1,15 +1,11 @@
-import { type ComponentProps, type ReactElement, type ReactNode, type SubmitEvent, useId } from 'react';
+import type { ComponentProps, ReactElement, ReactNode } from 'react';
 
+import { FormLink } from '#src/form-parts/FormLink.tsx';
+import { FormShell } from '#src/form-parts/FormShell.tsx';
+import { IdentifierField, type SignInIdentifier } from '#src/form-parts/IdentifierField.tsx';
 import { PasswordField } from '#src/password-field/PasswordField.tsx';
 
-import { WarningIcon } from './WarningIcon.tsx';
-
-/** Overrides for the identifier field, each of which replaces one default of the email field. */
-export type SignInIdentifier = Partial<{
-  label: string;
-  name: string;
-  type: 'email' | 'tel' | 'text';
-}>;
+export type { SignInIdentifier } from '#src/form-parts/IdentifierField.tsx';
 
 export interface SignInFormProps extends ComponentProps<'form'> {
   /** The name of the app into which the form signs the user in, shown above the heading. */
@@ -22,87 +18,48 @@ export interface SignInFormProps extends ComponentProps<'form'> {
   isPending?: boolean | undefined;
   submitLabel?: string | undefined;
   pendingLabel?: string | undefined;
+  /** The address of the app's password-reset request page; without it, the form does not link to one. */
+  forgotPasswordHref?: string | undefined;
+  forgotPasswordLabel?: string | undefined;
+  /** Receives the href of a plain left-click on a link in place of the browser's navigation, such as a router's. */
+  navigate?: ((href: string) => void) | undefined;
 }
 
-const DEFAULT_IDENTIFIER: Required<SignInIdentifier> = { label: 'Email', name: 'email', type: 'email' };
-
 /**
- * A sign-in form: the app's name, a heading, an optional error, an identifier field, a password field, any extra
- * fields passed as children, and a submit button. The native form props pass through, so the form posts natively
- * through `action` and `method`, or hands the submit to `onSubmit`.
+ * A sign-in form: the app's name, a heading, an optional error, an identifier field, a password field, an optional
+ * link to reset a forgotten password, any extra fields passed as children, and a submit button. The native form props
+ * pass through, so the form posts natively through `action` and `method`, or hands the submit to `onSubmit`.
  */
 export function SignInForm({
-  appName,
   heading = 'Sign in',
   identifier,
-  error,
   isPending = false,
   submitLabel = 'Sign in',
   pendingLabel = 'Signing in…',
+  forgotPasswordHref,
+  forgotPasswordLabel = 'Forgot password?',
+  navigate,
   children,
-  className,
-  onSubmit,
-  ...formProps
+  ...shellProps
 }: SignInFormProps): ReactElement {
-  const headingId = useId();
-  const identifierId = useId();
-  const identifierField = { ...DEFAULT_IDENTIFIER, ...identifier };
-
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>): void {
-    if (isPending) {
-      event.preventDefault();
-      return;
-    }
-    onSubmit?.(event);
-  }
-
   return (
-    <form
-      aria-labelledby={headingId}
-      {...formProps}
-      className={className === undefined ? 'sign-in-form' : `sign-in-form ${className}`}
-      aria-busy={isPending || undefined}
-      onSubmit={handleSubmit}
+    <FormShell
+      {...shellProps}
+      heading={heading}
+      isPending={isPending}
+      submitLabel={submitLabel}
+      pendingLabel={pendingLabel}
     >
-      <header className="sign-in-header">
-        <p className="sign-in-app-name">{appName}</p>
-        <h1 id={headingId} className="sign-in-heading">
-          {heading}
-        </h1>
-      </header>
-      {isVisibleNode(error) && (
-        <div role="alert" className="sign-in-error">
-          <WarningIcon />
-          <div className="sign-in-error-message">{error}</div>
+      <IdentifierField identifier={identifier} />
+      <PasswordField required />
+      {forgotPasswordHref !== undefined && (
+        <div className="sign-in-aside">
+          <FormLink href={forgotPasswordHref} navigate={navigate}>
+            {forgotPasswordLabel}
+          </FormLink>
         </div>
       )}
-      <div className="sign-in-field">
-        <label className="sign-in-label" htmlFor={identifierId}>
-          {identifierField.label}
-        </label>
-        <input
-          id={identifierId}
-          className="sign-in-input"
-          type={identifierField.type}
-          name={identifierField.name}
-          autoComplete="username"
-          required
-        />
-      </div>
-      <PasswordField required />
       {children}
-      <button type="submit" className="sign-in-submit" aria-disabled={isPending || undefined}>
-        {isPending ? pendingLabel : submitLabel}
-      </button>
-    </form>
+    </FormShell>
   );
 }
-
-// region | Helpers
-
-/** Reports whether React renders anything for the node, so that an empty error does not draw an empty alert. */
-function isVisibleNode(node: ReactNode): boolean {
-  return node !== undefined && node !== null && typeof node !== 'boolean' && node !== '';
-}
-
-// endregion | Helpers

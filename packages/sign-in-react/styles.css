@@ -143,6 +143,12 @@
   outline-offset: 1px;
 }
 
+.sign-in-description {
+  margin: 0;
+  color: var(--sign-in-text-secondary);
+  font-size: 0.875rem;
+}
+
 /* -- Password toggle -- */
 
 .sign-in-password {
@@ -220,6 +226,50 @@
   display: none;
 }
 
+/* -- Links -- */
+
+.sign-in-link {
+  border-radius: 0.25rem;
+  color: var(--sign-in-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.sign-in-link:hover {
+  color: var(--sign-in-accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+.sign-in-link:focus-visible {
+  outline: 2px solid var(--sign-in-focus);
+  outline-offset: 2px;
+}
+
+/* The forgot-password row sits close under the password field that it governs, at the field's trailing edge. */
+.sign-in-aside {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: -0.75rem;
+  font-size: 0.9375rem;
+}
+
+.sign-in-footer {
+  font-size: 0.9375rem;
+}
+
+/* -- Status -- */
+
+.sign-in-status {
+  margin: 0;
+}
+
+/* An empty region stays in the accessibility tree, so that a message is announced on arrival, but takes no gap. */
+.sign-in-status:empty {
+  position: absolute;
+}
+
 /* -- Submit -- */
 
 .sign-in-submit {
@@ -257,6 +307,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .sign-in-input,
+  .sign-in-link,
   .sign-in-submit,
   .sign-in-toggle {
     transition:
