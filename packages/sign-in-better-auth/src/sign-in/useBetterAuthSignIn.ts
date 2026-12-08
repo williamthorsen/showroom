@@ -1,11 +1,10 @@
-import { type ReactNode, type SubmitEvent, useCallback, useLayoutEffect, useRef, useState } from 'react';
+import type { ReactNode, SubmitEvent } from 'react';
 
-import {
-  classifySignInFailure,
-  resolveSignInMessages,
-  type SignInFailure,
-  type SignInMessageOverrides,
-} from './messages.ts';
+import { readField } from '#src/form-action/readField.ts';
+import { settleRequest } from '#src/form-action/settleRequest.ts';
+import { useFormAction } from '#src/form-action/useFormAction.ts';
+
+import { classifySignInFailure, resolveSignInMessages, type SignInMessageOverrides } from './messages.ts';
 
 /** The part of a Better Auth client that the hook calls. */
 export interface BetterAuthSignInClient {
@@ -37,59 +36,14 @@ export function useBetterAuthSignIn(
   client: BetterAuthSignInClient,
   options: UseBetterAuthSignInOptions = {},
 ): BetterAuthSignInProps {
-  const [error, setError] = useState<ReactNode>(undefined);
-  const [isPending, setIsPending] = useState(false);
-
-  // Read the latest options when an attempt settles, so that inline options do not change `onSubmit`.
-  const optionsRef = useRef(options);
-  useLayoutEffect(() => {
-    optionsRef.current = options;
-  });
-
-  const onSubmit = useCallback(
-    (event: SubmitEvent<HTMLFormElement>) => {
-      event.preventDefault();
-      const data = new FormData(event.currentTarget);
-      setError(undefined);
-      setIsPending(true);
-
-      void (async () => {
-        const failure = await requestSignIn(client, readField(data, 'email'), readField(data, 'password'));
-        setIsPending(false);
-        const { messages, onSuccess } = optionsRef.current;
-        if (failure === undefined) {
-          onSuccess?.();
-          return;
-        }
-        setError(resolveSignInMessages(messages)[failure]);
-      })();
-    },
-    [client],
+  const { onSubmit, error, isPending } = useFormAction(
+    (data) =>
+      settleRequest(
+        () => client.signIn.email({ email: readField(data, 'email'), password: readField(data, 'password') }),
+        classifySignInFailure,
+      ),
+    { onSuccess: options.onSuccess, messages: resolveSignInMessages(options.messages) },
   );
 
   return { onSubmit, error, isPending };
 }
-
-// region | Helpers
-
-/** Reads a text field of the form, treating a missing or file value as empty. */
-function readField(data: FormData, name: string): string {
-  const value = data.get(name);
-  return typeof value === 'string' ? value : '';
-}
-
-/** Calls the client and resolves to the kind of failure, or to `undefined` when the sign-in succeeds. */
-async function requestSignIn(
-  client: BetterAuthSignInClient,
-  email: string,
-  password: string,
-): Promise<SignInFailure | undefined> {
-  try {
-    const { error } = await client.signIn.email({ email, password });
-    return error === null ? undefined : classifySignInFailure(error);
-  } catch (error) {
-    return classifySignInFailure(error);
-  }
-}
-
-// endregion | Helpers
