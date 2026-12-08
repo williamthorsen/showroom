@@ -63,7 +63,7 @@ describe(PasswordField, () => {
   it('if description is set, renders it as the accessible description of the input', () => {
     renderField({ description: 'At least 8 characters.' });
 
-    expect(readDescription(getInput())).toBe('At least 8 characters.');
+    expect(getInput().getAttribute('aria-describedby')).toBe(screen.getByText('At least 8 characters.').id);
   });
 
   it("keeps the caller's aria-describedby alongside the description", () => {
@@ -74,7 +74,7 @@ describe(PasswordField, () => {
       </>,
     );
 
-    expect(readDescription(getInput())).toBe('Avoid a reused password. At least 8 characters.');
+    expect(getInput().getAttribute('aria-describedby')).toBe(`rules ${screen.getByText('At least 8 characters.').id}`);
   });
 
   it('passes the input element to a ref', () => {
@@ -117,14 +117,6 @@ describe(PasswordField, () => {
 });
 
 // region | Helpers
-
-/** Returns the text of the elements that `aria-describedby` names, joined in order. */
-function readDescription(element: HTMLElement): string {
-  return (element.getAttribute('aria-describedby') ?? '')
-    .split(' ')
-    .map((id) => document.getElementById(id)?.textContent ?? '')
-    .join(' ');
-}
 
 /** Returns the password input, found by its label. */
 function getInput(): HTMLInputElement {

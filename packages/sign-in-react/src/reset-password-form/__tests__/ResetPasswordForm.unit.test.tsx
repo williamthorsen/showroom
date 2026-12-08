@@ -33,8 +33,7 @@ describe(ResetPasswordForm, () => {
 
     const input = getInput();
     expect(input.minLength).toBe(expected);
-    const descriptionId = input.getAttribute('aria-describedby') ?? '';
-    expect(document.getElementById(descriptionId)?.textContent).toBe(`At least ${expected} characters.`);
+    expect(input.getAttribute('aria-describedby')).toBe(screen.getByText(`At least ${expected} characters.`).id);
   });
 
   it('when submitted, passes the new password to onSubmit as newPassword', async () => {

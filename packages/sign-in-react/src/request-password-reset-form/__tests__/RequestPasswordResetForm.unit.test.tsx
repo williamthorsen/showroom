@@ -20,10 +20,8 @@ describe(RequestPasswordResetForm, () => {
     renderForm();
 
     const input = screen.getByLabelText('Email');
-    const descriptionId = input.getAttribute('aria-describedby') ?? '';
-    expect(document.getElementById(descriptionId)?.textContent).toBe(
-      'A link to set a new password is sent to this address.',
-    );
+    const description = screen.getByText('A link to set a new password is sent to this address.');
+    expect(input.getAttribute('aria-describedby')).toBe(description.id);
     expect(input.getAttribute('name')).toBe('email');
   });
 
