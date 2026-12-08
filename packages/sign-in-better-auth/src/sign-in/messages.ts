@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /** The kinds of sign-in failure that get a message of their own. */
-export type SignInFailure = 'invalidCredentials' | 'emailNotVerified' | 'rateLimited' | 'failed';
+export type SignInFailure = (typeof SIGN_IN_FAILURES)[number];
 
 /** The message shown for each kind of sign-in failure. */
 export type SignInMessages = Record<SignInFailure, ReactNode>;
@@ -54,6 +54,6 @@ const FAILURE_BY_STATUS: ReadonlyMap<number, SignInFailure> = new Map([
   [429, 'rateLimited'],
 ]);
 
-const SIGN_IN_FAILURES: readonly SignInFailure[] = ['invalidCredentials', 'emailNotVerified', 'rateLimited', 'failed'];
+const SIGN_IN_FAILURES = ['invalidCredentials', 'emailNotVerified', 'rateLimited', 'failed'] as const;
 
 // endregion | Helpers
