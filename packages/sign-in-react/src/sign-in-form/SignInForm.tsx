@@ -70,7 +70,7 @@ export function SignInForm({
           {heading}
         </h1>
       </header>
-      {error !== undefined && error !== null && error !== false && (
+      {isVisibleNode(error) && (
         <div role="alert" className="sign-in-error">
           <WarningIcon />
           <div className="sign-in-error-message">{error}</div>
@@ -97,3 +97,12 @@ export function SignInForm({
     </form>
   );
 }
+
+// region | Helpers
+
+/** Reports whether React renders anything for the node, so that an empty error does not draw an empty alert. */
+function isVisibleNode(node: ReactNode): boolean {
+  return node !== undefined && node !== null && typeof node !== 'boolean' && node !== '';
+}
+
+// endregion | Helpers

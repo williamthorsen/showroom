@@ -42,8 +42,8 @@ describe(SignInForm, () => {
     expect(input.getAttribute('autocomplete')).toBe('username');
   });
 
-  it('if error is unset, does not render an alert', () => {
-    renderForm();
+  it.each([undefined, '', false])('if error is %j, does not render an alert', (error) => {
+    renderForm({ error });
 
     expect(screen.queryByRole('alert')).toBeNull();
   });
