@@ -1,32 +1,58 @@
 import { type ReactElement, StrictMode, type SubmitEvent, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import { SignInForm } from '../src/index.ts';
+import { RequestPasswordResetForm, ResetPasswordForm, SignInForm } from '../src/index.ts';
 
 import '../styles.css';
 
 const PENDING_MS = 1500;
 
-/** Shows the form in its default, error, and pending states. */
+/** Shows each form in its states. */
 function App(): ReactElement {
   return (
     <main>
+      <h2>Sign in</h2>
       <PendingDemo />
       <SignInForm
         appName="Acme"
         heading="Sign in to Acme"
         identifier={{ label: 'Username', name: 'username', type: 'text' }}
         error="The username or password is incorrect. Check both and try again."
-        onSubmit={(event) => event.preventDefault()}
+        onSubmit={preventSubmit}
       />
-      <SignInForm appName="Acme" isPending onSubmit={(event) => event.preventDefault()} />
+      <SignInForm appName="Acme" isPending onSubmit={preventSubmit} />
+
+      <h2>Request a reset link</h2>
+      <RequestDemo />
+      <RequestPasswordResetForm appName="Acme" isPending signInHref="#sign-in" onSubmit={preventSubmit} />
+      <RequestPasswordResetForm
+        appName="Acme"
+        error="Too many requests. Wait a minute, then try again."
+        signInHref="#sign-in"
+        onSubmit={preventSubmit}
+      />
+      <RequestPasswordResetForm appName="Acme" isSent signInHref="#sign-in" onSubmit={preventSubmit} />
+
+      <h2>Set a new password</h2>
+      <ResetPasswordForm appName="Acme" signInHref="#sign-in" navigate={logNavigation} onSubmit={preventSubmit} />
+      <ResetPasswordForm
+        appName="Acme"
+        error="This reset link has expired or was already used. Request a new one."
+        signInHref="#sign-in"
+        onSubmit={preventSubmit}
+      />
     </main>
   );
 }
 
 // region | Helpers
 
-/** A form whose submit stays pending for a moment, so that the pending state and the hidden password can be seen. */
+/** Logs a link's href, standing in for a router's navigate. */
+function logNavigation(href: string): void {
+  console.info(`navigate(${href})`);
+}
+
+/** A sign-in form whose submit stays pending for a moment, with a forgot-password link that goes through a router. */
 function PendingDemo(): ReactElement {
   const [isPending, setIsPending] = useState(false);
 
@@ -37,11 +63,48 @@ function PendingDemo(): ReactElement {
   }
 
   return (
-    <SignInForm appName="Acme" isPending={isPending} onSubmit={handleSubmit}>
+    <SignInForm
+      appName="Acme"
+      isPending={isPending}
+      forgotPasswordHref="#forgot-password"
+      navigate={logNavigation}
+      onSubmit={handleSubmit}
+    >
       <label>
         <input type="checkbox" name="remember" /> Remember this device
       </label>
     </SignInForm>
+  );
+}
+
+/** Stops a form's native post, so that a submit stays on the playground. */
+function preventSubmit(event: SubmitEvent<HTMLFormElement>): void {
+  event.preventDefault();
+}
+
+/** A request form that stays pending for a moment, then shows its sent state. */
+function RequestDemo(): ReactElement {
+  const [isPending, setIsPending] = useState(false);
+  const [isSent, setIsSent] = useState(false);
+
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>): void {
+    event.preventDefault();
+    setIsPending(true);
+    setTimeout(() => {
+      setIsPending(false);
+      setIsSent(true);
+    }, PENDING_MS);
+  }
+
+  return (
+    <RequestPasswordResetForm
+      appName="Acme"
+      isPending={isPending}
+      isSent={isSent}
+      signInHref="#sign-in"
+      navigate={logNavigation}
+      onSubmit={handleSubmit}
+    />
   );
 }
 
