@@ -32,7 +32,7 @@ Scripts are run with `nmr`, a workspace bin. For the bare `nmr` command to resol
 - [`readout-journal`](packages/readout-journal/README.md): a journal of domain events derived from state transitions, and its sentence renderers.
 - [`readout-react`](packages/readout-react/README.md): React components over both: a copy button, a JSON view, the structured view of a readout, and the journal drawer.
 - [`sign-in-better-auth`](packages/sign-in-better-auth/README.md): connects a Better Auth client to the `sign-in-react` form. It does not contain any code yet.
-- [`sign-in-react`](packages/sign-in-react/README.md): a sign-in form and password field for browser apps, independent of any auth service. It does not contain any code yet.
+- [`sign-in-react`](packages/sign-in-react/README.md): a sign-in form and password field for browser apps, independent of any auth service.
 - [`tank`](packages/tank/README.md): the framework-agnostic core of a site-wide balance that regenerates at a configured rate: the pure balance functions, a tank that reserves and settles against a store, an in-memory store, and the contract suite that a store adapter runs.
 - [`tank-react`](packages/tank-react/README.md): React components over `tank`: a hook that projects the balance between snapshots, a headless meter hook, and a default meter and countdown with their stylesheet.
 - [`terminal-react`](packages/terminal-react/README.md): a terminal component over xterm.js that attaches to a WebSocket and reports its size.

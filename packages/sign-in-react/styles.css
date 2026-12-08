@@ -1,0 +1,267 @@
+/*
+ * Styles for @williamthorsen/sign-in-react. Every colour, radius, and the form's width is a custom property on :root,
+ * so that a consumer themes the form by redefining the properties. Every transition is declared inside the
+ * reduced-motion query at the end.
+ */
+
+:root {
+  --sign-in-text: #1f2328;
+  --sign-in-text-secondary: #57606a;
+  --sign-in-surface: #ffffff;
+  --sign-in-input-surface: #ffffff;
+  --sign-in-border: #6e7781;
+  --sign-in-divider: #d0d7de;
+  --sign-in-accent: #0b5cd5;
+  --sign-in-accent-hover: #0a4cae;
+  --sign-in-on-accent: #ffffff;
+  --sign-in-focus: #0b5cd5;
+  --sign-in-hover-surface: #eef1f4;
+  --sign-in-pressed-surface: #dce8fb;
+  --sign-in-danger: #b42318;
+  --sign-in-danger-surface: #fef3f2;
+  --sign-in-tooltip-surface: #1f2328;
+  --sign-in-tooltip-text: #ffffff;
+  --sign-in-radius: 0.75rem;
+  --sign-in-radius-control: 0.5rem;
+  --sign-in-width: 24rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sign-in-text: #e6edf3;
+    --sign-in-text-secondary: #9da7b3;
+    --sign-in-surface: #161b22;
+    --sign-in-input-surface: #0d1117;
+    --sign-in-border: #7d8590;
+    --sign-in-divider: #30363d;
+    --sign-in-accent: #4c9aff;
+    --sign-in-accent-hover: #74b1ff;
+    --sign-in-on-accent: #0d1117;
+    --sign-in-focus: #4c9aff;
+    --sign-in-hover-surface: #21262d;
+    --sign-in-pressed-surface: #1c3352;
+    --sign-in-danger: #ff9b8f;
+    --sign-in-danger-surface: #3b1618;
+    --sign-in-tooltip-surface: #e6edf3;
+    --sign-in-tooltip-text: #0d1117;
+  }
+}
+
+/* -- Form -- */
+
+.sign-in-form {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: var(--sign-in-width);
+  margin: 0;
+  padding: 2rem;
+  border: 1px solid var(--sign-in-divider);
+  border-radius: var(--sign-in-radius);
+  background-color: var(--sign-in-surface);
+  color: var(--sign-in-text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: start;
+}
+
+.sign-in-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sign-in-app-name {
+  margin: 0;
+  color: var(--sign-in-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sign-in-heading {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* -- Error -- */
+
+.sign-in-error {
+  display: flex;
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.75rem;
+  border: 1px solid var(--sign-in-danger);
+  border-radius: var(--sign-in-radius-control);
+  background-color: var(--sign-in-danger-surface);
+  color: var(--sign-in-danger);
+}
+
+.sign-in-error .sign-in-icon {
+  margin-block-start: 0.125rem;
+}
+
+.sign-in-error-message {
+  min-width: 0;
+}
+
+/* -- Fields -- */
+
+.sign-in-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.sign-in-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.sign-in-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--sign-in-border);
+  border-radius: var(--sign-in-radius-control);
+  background-color: var(--sign-in-input-surface);
+  color: var(--sign-in-text);
+  font: inherit;
+}
+
+.sign-in-input:hover {
+  border-color: var(--sign-in-text-secondary);
+}
+
+.sign-in-input:focus-visible {
+  outline: 2px solid var(--sign-in-focus);
+  outline-offset: 1px;
+}
+
+/* -- Password toggle -- */
+
+.sign-in-password {
+  position: relative;
+}
+
+.sign-in-password .sign-in-input {
+  padding-inline-end: 3rem;
+}
+
+/* The anchor declares its own placement, so that a host reset of `position` or `margin` does not move the toggle. */
+.sign-in-toggle-anchor {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0.375rem;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.sign-in-toggle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--sign-in-radius-control);
+  background-color: transparent;
+  color: var(--sign-in-text-secondary);
+  cursor: pointer;
+}
+
+.sign-in-toggle:hover {
+  background-color: var(--sign-in-hover-surface);
+  color: var(--sign-in-text);
+}
+
+.sign-in-toggle[aria-pressed='true'] {
+  border-color: var(--sign-in-accent);
+  background-color: var(--sign-in-pressed-surface);
+  color: var(--sign-in-text);
+}
+
+.sign-in-toggle:focus-visible {
+  outline: 2px solid var(--sign-in-focus);
+  outline-offset: 1px;
+}
+
+.sign-in-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.sign-in-tooltip {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 100%;
+  z-index: 1;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  background-color: var(--sign-in-tooltip-surface);
+  color: var(--sign-in-tooltip-text);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.sign-in-tooltip[hidden] {
+  display: none;
+}
+
+/* -- Submit -- */
+
+.sign-in-submit {
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--sign-in-accent);
+  border-radius: var(--sign-in-radius-control);
+  background-color: var(--sign-in-accent);
+  color: var(--sign-in-on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sign-in-submit:not([aria-disabled='true']):hover {
+  border-color: var(--sign-in-accent-hover);
+  background-color: var(--sign-in-accent-hover);
+}
+
+.sign-in-submit:focus-visible {
+  outline: 2px solid var(--sign-in-focus);
+  outline-offset: 2px;
+}
+
+.sign-in-submit[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* -- Motion -- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .sign-in-input,
+  .sign-in-submit,
+  .sign-in-toggle {
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+}
