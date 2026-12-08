@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
 
+import { FormLink } from '#src/form-parts/FormLink.tsx';
 import { FormShell } from '#src/form-parts/FormShell.tsx';
 import { IdentifierField, type SignInIdentifier } from '#src/form-parts/IdentifierField.tsx';
 import { PasswordField } from '#src/password-field/PasswordField.tsx';
@@ -17,12 +18,17 @@ export interface SignInFormProps extends ComponentProps<'form'> {
   isPending?: boolean | undefined;
   submitLabel?: string | undefined;
   pendingLabel?: string | undefined;
+  /** The address of the app's password-reset request page; without it, the form does not link to one. */
+  forgotPasswordHref?: string | undefined;
+  forgotPasswordLabel?: string | undefined;
+  /** Receives the href of a plain left-click on a link in place of the browser's navigation, such as a router's. */
+  navigate?: ((href: string) => void) | undefined;
 }
 
 /**
- * A sign-in form: the app's name, a heading, an optional error, an identifier field, a password field, any extra
- * fields passed as children, and a submit button. The native form props pass through, so the form posts natively
- * through `action` and `method`, or hands the submit to `onSubmit`.
+ * A sign-in form: the app's name, a heading, an optional error, an identifier field, a password field, an optional
+ * link to reset a forgotten password, any extra fields passed as children, and a submit button. The native form props
+ * pass through, so the form posts natively through `action` and `method`, or hands the submit to `onSubmit`.
  */
 export function SignInForm({
   heading = 'Sign in',
@@ -30,6 +36,9 @@ export function SignInForm({
   isPending = false,
   submitLabel = 'Sign in',
   pendingLabel = 'Signing in…',
+  forgotPasswordHref,
+  forgotPasswordLabel = 'Forgot password?',
+  navigate,
   children,
   ...shellProps
 }: SignInFormProps): ReactElement {
@@ -43,6 +52,13 @@ export function SignInForm({
     >
       <IdentifierField identifier={identifier} />
       <PasswordField required />
+      {forgotPasswordHref !== undefined && (
+        <div className="sign-in-aside">
+          <FormLink href={forgotPasswordHref} navigate={navigate}>
+            {forgotPasswordLabel}
+          </FormLink>
+        </div>
+      )}
       {children}
     </FormShell>
   );

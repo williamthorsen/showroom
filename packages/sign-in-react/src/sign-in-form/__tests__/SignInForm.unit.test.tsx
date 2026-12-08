@@ -91,6 +91,37 @@ describe(SignInForm, () => {
     expect(form.getAttribute('method')).toBe('post');
   });
 
+  it('without forgotPasswordHref, does not render a link', () => {
+    renderForm();
+
+    expect(screen.queryByRole('link')).toBeNull();
+  });
+
+  it('with forgotPasswordHref, puts a "Forgot password?" link between the password and the submit button', async () => {
+    const user = userEvent.setup();
+    renderForm({ forgotPasswordHref: '/forgot' });
+
+    const link = screen.getByRole('link', { name: 'Forgot password?' });
+    expect(link.getAttribute('href')).toBe('/forgot');
+
+    screen.getByLabelText('Password').focus();
+    await user.tab();
+    await user.tab();
+    expect(document.activeElement).toBe(link);
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Sign in' }));
+  });
+
+  it('passes navigate to the forgot-password link', async () => {
+    const user = userEvent.setup();
+    const navigate = vi.fn();
+    renderForm({ forgotPasswordHref: '/forgot', forgotPasswordLabel: 'Reset password', navigate });
+
+    await user.click(screen.getByRole('link', { name: 'Reset password' }));
+
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/forgot');
+  });
+
   it('renders children inside the form', () => {
     renderForm({ children: <input type="checkbox" aria-label="Remember this device" /> });
 
