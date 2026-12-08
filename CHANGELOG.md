@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.10.0 — 2026-12-08
+
+### 🎉 Features
+
+- Adds `SignInForm`, a sign-in form that shows the app's name, a heading, an optional error alert, a configurable identifier field that defaults to email, a password field, and a submit button that blocks a second submit while `isPending` is set. (#53)
+- Adds `PasswordField`, a password input whose eye-icon toggle shows the password as plain text and which hides the password again when its form submits. (#53)
+- Adds `@williamthorsen/sign-in-react/styles.css`, which styles both components in light and dark themes and exposes their colours, radii, and width as `--sign-in-` custom properties for a consumer to override. (#53)
+- Adds the `useBetterAuthSignIn` hook, which signs in through a Better Auth client with the submitted form's `email` and `password` fields and returns the `onSubmit`, `error`, and `isPending` props that `SignInForm` takes. (#54)
+- Adds a default message for each kind of sign-in failure (wrong credentials, an unverified email, too many attempts, and any other error), which the hook's `messages` option replaces with text or any React node. (#54)
+- Adds `RequestPasswordResetForm`, which asks for the account's identifier to request a reset link and, once `isSent` is `true`, replaces the field with a status message that by default doesn't reveal whether an account uses the address. (#56)
+- Adds `ResetPasswordForm`, which sets a new password in a field named `newPassword`, states its `minLength` (default 8) under the field, and accepts extra fields such as a hidden reset token as `children`. (#56)
+- Adds the `forgotPasswordHref` prop to `SignInForm`, which renders a "Forgot password?" link under the password field, and a `navigate` prop on all three forms that receives the href of a plain left-click on a link in place of a page load. (#56)
+- Adds the `description` prop to `PasswordField`, which renders helper text under the input and appends it to the input's `aria-describedby`. (#56)
+- Adds `useBetterAuthRequestPasswordReset`, which requests a reset link for the `email` field of `RequestPasswordResetForm` through a Better Auth client and returns the form's `onSubmit`, `error`, `isPending`, and `isSent` props. (#57)
+- Adds `useBetterAuthResetPassword`, which sets the new password from `ResetPasswordForm` with the token of the emailed reset link, and which shows the `invalidToken` message and blocks submission while that token is missing or empty. (#57)
+
+### 🏗️ Internal features
+
+- Adds the private workspaces `sign-in-react`, for a sign-in form that is independent of any auth service, and `sign-in-better-auth`, for an adapter between a Better Auth client and that form, each containing only the `_workspace` scaffold files and registered as a release-kit scope. (#52)
+
+### ⚙️ Tooling
+
+- Adds a Vite playground to `packages/sign-in-react`, which `pnpm run dev` serves to show `SignInForm` in its default, error, and pending states. (#53)
+
 ## 0.9.0 — 2026-11-26
 
 ### 🎉 Features

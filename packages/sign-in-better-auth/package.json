@@ -1,6 +1,6 @@
 {
   "name": "@williamthorsen/sign-in-better-auth",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": false,
   "description": "Connects a Better Auth client to the sign-in-react forms",
   "keywords": [
