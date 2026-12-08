@@ -1,0 +1,28 @@
+{
+  "name": "@williamthorsen/sign-in-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A sign-in form and password field for browser apps, independent of any auth service",
+  "keywords": [
+    "authentication",
+    "form",
+    "react",
+    "sign-in"
+  ],
+  "license": "ISC",
+  "author": "William Thorsen <william@thorsen.dev> (https://github.com/williamthorsen)",
+  "type": "module",
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "scripts": {
+    "build": ":"
+  },
+  "devDependencies": {
+    "@williamthorsen/nmr": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

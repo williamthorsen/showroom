@@ -17,6 +17,8 @@ const config = defineConfig({
       'scope:readout': { color: '00ff96' },
       'scope:readout-journal': { color: '00ff96' },
       'scope:readout-react': { color: '00ff96' },
+      'scope:sign-in-better-auth': { color: '00ff96' },
+      'scope:sign-in-react': { color: '00ff96' },
       'scope:tank': { color: '00ff96' },
       'scope:tank-react': { color: '00ff96' },
       'scope:terminal-react': { color: '00ff96' },
