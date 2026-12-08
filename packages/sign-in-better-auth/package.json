@@ -1,7 +1,7 @@
 {
   "name": "@williamthorsen/sign-in-better-auth",
   "version": "0.0.0",
-  "private": true,
+  "private": false,
   "description": "Connects a Better Auth client to the sign-in-react form",
   "keywords": [
     "authentication",
@@ -9,20 +9,52 @@
     "react",
     "sign-in"
   ],
+  "homepage": "https://github.com/williamthorsen/showroom/tree/main/packages/sign-in-better-auth#readme",
+  "bugs": {
+    "url": "https://github.com/williamthorsen/showroom/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/williamthorsen/showroom.git",
+    "directory": "packages/sign-in-better-auth"
+  },
   "license": "ISC",
   "author": "William Thorsen <william@thorsen.dev> (https://github.com/williamthorsen)",
+  "sideEffects": false,
   "type": "module",
-  "imports": {
-    "#src/*": "./src/*"
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "types": "./dist/esm/index.d.ts"
+    }
   },
+  "files": [
+    ".meta/changelog.json",
+    "CHANGELOG.md",
+    "dist"
+  ],
   "scripts": {
-    "build": ":"
+    "prepare": "nmr-compile"
   },
   "devDependencies": {
+    "@testing-library/react": "catalog:",
+    "@testing-library/user-event": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "@williamthorsen/nmr": "catalog:",
+    "@williamthorsen/sign-in-react": "workspace:*",
+    "better-auth": "1.7.30",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
   },
   "engines": {
     "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
