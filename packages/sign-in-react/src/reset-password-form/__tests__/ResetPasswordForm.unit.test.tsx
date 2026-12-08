@@ -80,6 +80,12 @@ describe(ResetPasswordForm, () => {
     expect(navigate).toHaveBeenCalledExactlyOnceWith('/sign-in');
   });
 
+  it('submits children, such as a hidden reset token, with the new password', () => {
+    renderForm({ children: <input type="hidden" name="token" value="abc123" /> });
+
+    expect(new FormData(getForm()).get('token')).toBe('abc123');
+  });
+
   it('without signInHref, does not render a link', () => {
     renderForm();
 

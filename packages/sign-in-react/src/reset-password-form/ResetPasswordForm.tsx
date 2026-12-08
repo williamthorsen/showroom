@@ -25,8 +25,9 @@ export interface ResetPasswordFormProps extends ComponentProps<'form'> {
 
 /**
  * A form that sets a new password from a reset link: the app's name, a heading, an optional error, a new-password
- * field named `newPassword` that states its minimum length, a submit button, and an optional link back to sign-in. The
- * native form props pass through, as on `SignInForm`.
+ * field named `newPassword` that states its minimum length, any extra fields passed as children, such as a hidden
+ * reset token, a submit button, and an optional link back to sign-in. The native form props pass through, as on
+ * `SignInForm`.
  */
 export function ResetPasswordForm({
   heading = 'Set a new password',
@@ -37,6 +38,7 @@ export function ResetPasswordForm({
   signInHref,
   signInLabel = 'Back to sign in',
   navigate,
+  children,
   ...shellProps
 }: ResetPasswordFormProps): ReactElement {
   return (
@@ -64,6 +66,7 @@ export function ResetPasswordForm({
         description={`At least ${minLength} characters.`}
         required
       />
+      {children}
     </FormShell>
   );
 }

@@ -45,7 +45,7 @@ function handleSubmit(event: SubmitEvent<HTMLFormElement>): void {
 
 ## Password reset
 
-Recovery takes two forms. Both take `appName`, `heading`, `error`, `isPending`, `submitLabel`, `pendingLabel`, `navigate`, and the native `<form>` props as `SignInForm` does, and `signInHref` for a "Back to sign in" link (`signInLabel`).
+Recovery takes two forms. Both take `appName`, `heading`, `error`, `isPending`, `submitLabel`, `pendingLabel`, `navigate`, extra fields as `children`, and the native `<form>` props as `SignInForm` does, and `signInHref` for a "Back to sign in" link (`signInLabel`).
 
 `RequestPasswordResetForm` asks for the account's identifier, which `identifier` overrides as on `SignInForm`, and submits it to request a reset link. While `isSent` is `true`, a status message (`sentMessage`) replaces the field and the button. The default message does not say whether an account uses the address, so that the form does not reveal which addresses have accounts.
 
@@ -53,10 +53,12 @@ Recovery takes two forms. Both take `appName`, `heading`, `error`, `isPending`, 
 <RequestPasswordResetForm appName="Acme" isSent={isSent} signInHref="/sign-in" onSubmit={handleRequest} />
 ```
 
-`ResetPasswordForm`, opened from the emailed link, sets the new password. Its one field is named `newPassword`, and `minLength` (8) is stated under the field and checked by the browser before submit. It does not ask for the password twice, because the field's toggle shows what was typed.
+`ResetPasswordForm`, opened from the emailed link, sets the new password. Its one field is named `newPassword`, and `minLength` (8) is stated under the field and checked by the browser before submit. It does not ask for the password twice, because the field's toggle shows what was typed. A form that posts natively carries the reset token as a hidden field among its children.
 
 ```tsx
-<ResetPasswordForm appName="Acme" minLength={12} signInHref="/sign-in" onSubmit={handleReset} />
+<ResetPasswordForm appName="Acme" minLength={12} signInHref="/sign-in" action="/reset-password" method="post">
+  <input type="hidden" name="token" value={token} />
+</ResetPasswordForm>
 ```
 
 ## Links and routers

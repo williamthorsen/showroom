@@ -29,9 +29,9 @@ const DEFAULT_SENT_MESSAGE =
   'If an account uses this address, a link to set a new password is on its way. Check the inbox and the spam folder.';
 
 /**
- * A form that requests a password-reset link: the app's name, a heading, an optional error, an identifier field, a
- * submit button, and an optional link back to sign-in. Once sent, a status message takes the place of the field and
- * the button. The native form props pass through, as on `SignInForm`.
+ * A form that requests a password-reset link: the app's name, a heading, an optional error, an identifier field, any
+ * extra fields passed as children, a submit button, and an optional link back to sign-in. Once sent, a status message
+ * takes the place of the fields and the button. The native form props pass through, as on `SignInForm`.
  */
 export function RequestPasswordResetForm({
   heading = 'Reset your password',
@@ -44,6 +44,7 @@ export function RequestPasswordResetForm({
   signInHref,
   signInLabel = 'Back to sign in',
   navigate,
+  children,
   ...shellProps
 }: RequestPasswordResetFormProps): ReactElement {
   return (
@@ -69,7 +70,13 @@ export function RequestPasswordResetForm({
         {isSent && sentMessage}
       </div>
       {!isSent && (
-        <IdentifierField identifier={identifier} description="A link to set a new password is sent to this address." />
+        <>
+          <IdentifierField
+            identifier={identifier}
+            description="A link to set a new password is sent to this address."
+          />
+          {children}
+        </>
       )}
     </FormShell>
   );

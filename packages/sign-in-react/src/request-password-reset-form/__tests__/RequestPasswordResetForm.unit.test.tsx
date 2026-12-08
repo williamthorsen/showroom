@@ -80,6 +80,21 @@ describe(RequestPasswordResetForm, () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it('renders children inside the form until sent', () => {
+    const children = <input type="hidden" name="source" value="settings" />;
+    const { rerender } = render(<RequestPasswordResetForm appName="Acme">{children}</RequestPasswordResetForm>);
+
+    const form = screen.getByRole('form', { name: 'Reset your password' });
+    expect(form.querySelector('input[name="source"]')).not.toBeNull();
+
+    rerender(
+      <RequestPasswordResetForm appName="Acme" isSent>
+        {children}
+      </RequestPasswordResetForm>,
+    );
+    expect(form.querySelector('input[name="source"]')).toBeNull();
+  });
+
   it('without signInHref, does not render a link', () => {
     renderForm();
 
