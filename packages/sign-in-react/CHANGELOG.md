@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.2.0 — 2026-12-09
+
+### 🎉 Features
+
+- Adds `false` as a value of the `identifier` prop of `SignInForm`, which omits the identifier field and makes the form submit only the password. (#59)
+- Lets a React Server Component render the forms of `@williamthorsen/sign-in-react` by marking the modules that use client-only React APIs with `'use client'`, though a form that sets `navigate` or `onSubmit` still needs a client component as its parent, because both props take functions. (#59)
+
 ## 0.1.0 — 2026-12-08
 
 ### 🎉 Features

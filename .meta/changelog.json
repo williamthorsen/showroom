@@ -1,5 +1,27 @@
 [
   {
+    "version": "0.11.0",
+    "date": "2026-12-09",
+    "sections": [
+      {
+        "title": "🎉 Features",
+        "audience": "all",
+        "items": [
+          {
+            "description": "Adds `false` as a value of the `identifier` prop of `SignInForm`, which omits the identifier field and makes the form submit only the password. (#59)",
+            "hash": "f12dd9e914bf78f208408446f48a31edf6b4032e",
+            "entry": 1
+          },
+          {
+            "description": "Lets a React Server Component render the forms of `@williamthorsen/sign-in-react` by marking the modules that use client-only React APIs with `'use client'`, though a form that sets `navigate` or `onSubmit` still needs a client component as its parent, because both props take functions. (#59)",
+            "hash": "f12dd9e914bf78f208408446f48a31edf6b4032e",
+            "entry": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.10.0",
     "date": "2026-12-08",
     "sections": [
