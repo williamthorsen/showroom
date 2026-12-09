@@ -11,6 +11,12 @@ const DARK_QUERY = /@media\s*\(prefers-color-scheme:\s*dark\)/;
 /** Text tokens set on the form's surface, which WCAG SC 1.4.3 holds to 4.5:1. */
 const TEXT_ON_SURFACE = ['--sign-in-accent', '--sign-in-accent-hover', '--sign-in-text', '--sign-in-text-secondary'];
 
+/** Text tokens of the tinted message boxes, each paired with the surface on which the box sets it. */
+const TEXT_ON_TINT = [
+  { text: '--sign-in-danger', surface: '--sign-in-danger-surface' },
+  { text: '--sign-in-info', surface: '--sign-in-info-surface' },
+];
+
 describe('styles.css', () => {
   it('declares every animation and transition inside the no-preference motion query', () => {
     const outside = parseDeclarations(STYLES).filter(
@@ -46,6 +52,10 @@ describe('styles.css', () => {
       expect(computeContrast(readToken(tokens, token), readToken(tokens, '--sign-in-surface'))).toBeGreaterThanOrEqual(
         4.5,
       );
+    });
+
+    it.each(TEXT_ON_TINT)('gives $text at least 4.5:1 against $surface', ({ text, surface }) => {
+      expect(computeContrast(readToken(tokens, text), readToken(tokens, surface))).toBeGreaterThanOrEqual(4.5);
     });
 
     it('gives the focus outline at least 3:1 against --sign-in-surface', () => {

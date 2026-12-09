@@ -19,6 +19,8 @@
   --sign-in-pressed-surface: #dce8fb;
   --sign-in-danger: #b42318;
   --sign-in-danger-surface: #fef3f2;
+  --sign-in-info: #0a4cae;
+  --sign-in-info-surface: #eef4fe;
   --sign-in-tooltip-surface: #1f2328;
   --sign-in-tooltip-text: #ffffff;
   --sign-in-radius: 0.75rem;
@@ -42,6 +44,8 @@
     --sign-in-pressed-surface: #1c3352;
     --sign-in-danger: #ff9b8f;
     --sign-in-danger-surface: #3b1618;
+    --sign-in-info: #8cc1ff;
+    --sign-in-info-surface: #132a46;
     --sign-in-tooltip-surface: #e6edf3;
     --sign-in-tooltip-text: #0d1117;
   }
@@ -88,24 +92,37 @@
   line-height: 1.25;
 }
 
-/* -- Error -- */
+/* -- Error and notice -- */
 
-.sign-in-error {
+.sign-in-error,
+.sign-in-notice {
   display: flex;
   gap: 0.5rem;
   align-items: start;
   padding: 0.75rem;
-  border: 1px solid var(--sign-in-danger);
+  border: 1px solid;
   border-radius: var(--sign-in-radius-control);
+}
+
+.sign-in-error {
+  border-color: var(--sign-in-danger);
   background-color: var(--sign-in-danger-surface);
   color: var(--sign-in-danger);
 }
 
-.sign-in-error .sign-in-icon {
+.sign-in-notice {
+  border-color: var(--sign-in-info);
+  background-color: var(--sign-in-info-surface);
+  color: var(--sign-in-info);
+}
+
+.sign-in-error .sign-in-icon,
+.sign-in-notice .sign-in-icon {
   margin-block-start: 0.125rem;
 }
 
-.sign-in-error-message {
+.sign-in-error-message,
+.sign-in-notice-message {
   min-width: 0;
 }
 

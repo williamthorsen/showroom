@@ -72,6 +72,27 @@ describe(SignInForm, () => {
     expect(screen.getByRole('alert').textContent).toContain('The email or password is incorrect.');
   });
 
+  it.each([undefined, '', false])('if notice is %j, leaves the status region empty', (notice) => {
+    renderForm({ notice });
+
+    expect(screen.getByRole('status').textContent).toBe('');
+  });
+
+  it('if notice is set, renders it as a status inside the form', () => {
+    renderForm({ notice: 'The password was reset. Sign in with the new one.' });
+
+    const status = screen.getByRole('status');
+    expect(status.textContent).toContain('The password was reset.');
+    expect(screen.getByRole('form', { name: 'Sign in' }).contains(status)).toBe(true);
+  });
+
+  it('if notice and error are both set, renders both', () => {
+    renderForm({ notice: 'The password was reset.', error: 'The email or password is incorrect.' });
+
+    expect(screen.getByRole('status').textContent).toContain('The password was reset.');
+    expect(screen.getByRole('alert').textContent).toContain('The email or password is incorrect.');
+  });
+
   it('when submitted, passes the identifier and the password to onSubmit under their names', async () => {
     const user = userEvent.setup();
     const received: Array<[FormDataEntryValue | null, FormDataEntryValue | null]> = [];
