@@ -21,6 +21,7 @@ function App(): ReactElement {
         onSubmit={preventSubmit}
       />
       <SignInForm appName="Acme" isPending onSubmit={preventSubmit} />
+      <SignInForm appName="Acme" heading="Enter the password" identifier={false} onSubmit={preventSubmit} />
 
       <h2>Request a reset link</h2>
       <RequestDemo />

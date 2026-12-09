@@ -1,3 +1,5 @@
+'use client';
+
 import type { ComponentProps, MouseEvent, ReactElement } from 'react';
 
 export interface FormLinkProps extends ComponentProps<'a'> {

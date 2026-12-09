@@ -1,3 +1,5 @@
+'use client';
+
 import { type ComponentProps, type ReactElement, type ReactNode, type SubmitEvent, useId } from 'react';
 
 import { WarningIcon } from './WarningIcon.tsx';

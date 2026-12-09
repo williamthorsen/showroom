@@ -17,15 +17,15 @@ import '@williamthorsen/sign-in-react/styles.css';
 
 An app that writes its own sign-in screen tends to leave gaps: The password can't be shown while typing, the screen doesn't name the app, and the reveal control is a text button rather than the customary icon. This package provides a sign-in form with those details in place, and the two forms that reset a forgotten password. They render plain elements and post natively or through a handler, so an adapter for any auth service can drive them.
 
-React 19 is the only peer dependency (`^19.0.0`).
+React 19 is the only peer dependency (`^19.0.0`). The forms render in a React Server Component; `navigate` and `onSubmit` are functions, so they need a client component as the parent.
 
 ## SignInForm
 
-`SignInForm` renders the app's name, a heading, an optional error, an identifier field, a password field, any extra fields passed as `children`, and a submit button. Its props, with their defaults, are documented on `SignInFormProps`:
+`SignInForm` renders the app's name, a heading, an optional error, an optional identifier field, a password field, any extra fields passed as `children`, and a submit button. Its props, with their defaults, are documented on `SignInFormProps`:
 
 - `appName`: the app's name, shown above the heading
 - `heading`: "Sign in"
-- `identifier`: an email field (`{ label: 'Email', name: 'email', type: 'email' }`); each key that the prop sets replaces one default, such as `{ label: 'Username', name: 'username', type: 'text' }`
+- `identifier`: an email field (`{ label: 'Email', name: 'email', type: 'email' }`); each key that the prop sets replaces one default, such as `{ label: 'Username', name: 'username', type: 'text' }`; `false` omits the field, for an app that signs in with a password alone
 - `error`: a message rendered with `role="alert"`, which names the problem and the fix, such as "The email or password is incorrect. Check both and try again."
 - `isPending`: `false`; while `true`, the button reads `pendingLabel`, and a submit is blocked without calling `onSubmit`
 - `submitLabel`: "Sign in"
@@ -47,7 +47,7 @@ function handleSubmit(event: SubmitEvent<HTMLFormElement>): void {
 
 Recovery takes two forms. Both take `appName`, `heading`, `error`, `isPending`, `submitLabel`, `pendingLabel`, `navigate`, extra fields as `children`, and the native `<form>` props as `SignInForm` does, and `signInHref` for a "Back to sign in" link (`signInLabel`).
 
-`RequestPasswordResetForm` asks for the account's identifier, which `identifier` overrides as on `SignInForm`, and submits it to request a reset link. While `isSent` is `true`, a status message (`sentMessage`) replaces the field and the button. The default message does not say whether an account uses the address, so that the form does not reveal which addresses have accounts.
+`RequestPasswordResetForm` asks for the account's identifier, which `identifier` overrides as on `SignInForm` but cannot omit, and submits it to request a reset link. While `isSent` is `true`, a status message (`sentMessage`) replaces the field and the button. The default message does not say whether an account uses the address, so that the form does not reveal which addresses have accounts.
 
 ```tsx
 <RequestPasswordResetForm appName="Acme" isSent={isSent} signInHref="/sign-in" onSubmit={handleRequest} />

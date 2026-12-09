@@ -11,7 +11,8 @@ export interface SignInFormProps extends ComponentProps<'form'> {
   /** The name of the app into which the form signs the user in, shown above the heading. */
   appName: string;
   heading?: string | undefined;
-  identifier?: SignInIdentifier | undefined;
+  /** Overrides for the identifier field, or `false` to sign in with a password alone. */
+  identifier?: SignInIdentifier | false | undefined;
   /** A message that names the problem and the fix, announced when it appears. */
   error?: ReactNode;
   /** Shows the pending label and blocks a second submit while the attempt runs. */
@@ -26,9 +27,9 @@ export interface SignInFormProps extends ComponentProps<'form'> {
 }
 
 /**
- * A sign-in form: the app's name, a heading, an optional error, an identifier field, a password field, an optional
- * link to reset a forgotten password, any extra fields passed as children, and a submit button. The native form props
- * pass through, so the form posts natively through `action` and `method`, or hands the submit to `onSubmit`.
+ * A sign-in form: the app's name, a heading, an optional error, an optional identifier field, a password field, an
+ * optional link to reset a forgotten password, any extra fields passed as children, and a submit button. The native form
+ * props pass through, so the form posts natively through `action` and `method`, or hands the submit to `onSubmit`.
  */
 export function SignInForm({
   heading = 'Sign in',
@@ -50,7 +51,7 @@ export function SignInForm({
       submitLabel={submitLabel}
       pendingLabel={pendingLabel}
     >
-      <IdentifierField identifier={identifier} />
+      {identifier !== false && <IdentifierField identifier={identifier} />}
       <PasswordField required />
       {forgotPasswordHref !== undefined && (
         <div className="sign-in-aside">

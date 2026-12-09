@@ -42,6 +42,24 @@ describe(SignInForm, () => {
     expect(input.getAttribute('autocomplete')).toBe('username');
   });
 
+  it('if identifier is false, renders the password field alone and submits only the password', async () => {
+    const user = userEvent.setup();
+    const received: Array<Array<[string, FormDataEntryValue]>> = [];
+    renderForm({
+      identifier: false,
+      onSubmit: (event: SubmitEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        received.push(Array.from(new FormData(event.currentTarget)));
+      },
+    });
+
+    expect(screen.queryByRole('textbox')).toBeNull();
+    await user.type(screen.getByLabelText('Password'), 'hunter2');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+
+    expect(received).toStrictEqual([[['password', 'hunter2']]]);
+  });
+
   it.each([undefined, '', false])('if error is %j, does not render an alert', (error) => {
     renderForm({ error });
 
