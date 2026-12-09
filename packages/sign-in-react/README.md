@@ -47,7 +47,7 @@ function handleSubmit(event: SubmitEvent<HTMLFormElement>): void {
 
 Recovery takes two forms. Both take `appName`, `heading`, `error`, `isPending`, `submitLabel`, `pendingLabel`, `navigate`, extra fields as `children`, and the native `<form>` props as `SignInForm` does, and `signInHref` for a "Back to sign in" link (`signInLabel`).
 
-`RequestPasswordResetForm` asks for the account's identifier, which `identifier` overrides as on `SignInForm`, and submits it to request a reset link. While `isSent` is `true`, a status message (`sentMessage`) replaces the field and the button. The default message does not say whether an account uses the address, so that the form does not reveal which addresses have accounts.
+`RequestPasswordResetForm` asks for the account's identifier, which `identifier` overrides as on `SignInForm` but cannot omit, and submits it to request a reset link. While `isSent` is `true`, a status message (`sentMessage`) replaces the field and the button. The default message does not say whether an account uses the address, so that the form does not reveal which addresses have accounts.
 
 ```tsx
 <RequestPasswordResetForm appName="Acme" isSent={isSent} signInHref="/sign-in" onSubmit={handleRequest} />
