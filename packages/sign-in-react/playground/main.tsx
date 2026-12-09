@@ -20,6 +20,18 @@ function App(): ReactElement {
         error="The username or password is incorrect. Check both and try again."
         onSubmit={preventSubmit}
       />
+      <SignInForm
+        appName="Acme"
+        notice="The password was reset. Sign in with the new one."
+        forgotPasswordHref="#forgot-password"
+        onSubmit={preventSubmit}
+      />
+      <SignInForm
+        appName="Acme"
+        notice="The password was reset. Sign in with the new one."
+        error="The email or password is incorrect. Check both and try again."
+        onSubmit={preventSubmit}
+      />
       <SignInForm appName="Acme" isPending onSubmit={preventSubmit} />
       <SignInForm appName="Acme" heading="Enter the password" identifier={false} onSubmit={preventSubmit} />
 
