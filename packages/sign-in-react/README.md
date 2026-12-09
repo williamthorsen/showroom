@@ -21,11 +21,11 @@ React 19 is the only peer dependency (`^19.0.0`).
 
 ## SignInForm
 
-`SignInForm` renders the app's name, a heading, an optional error, an identifier field, a password field, any extra fields passed as `children`, and a submit button. Its props, with their defaults, are documented on `SignInFormProps`:
+`SignInForm` renders the app's name, a heading, an optional error, an optional identifier field, a password field, any extra fields passed as `children`, and a submit button. Its props, with their defaults, are documented on `SignInFormProps`:
 
 - `appName`: the app's name, shown above the heading
 - `heading`: "Sign in"
-- `identifier`: an email field (`{ label: 'Email', name: 'email', type: 'email' }`); each key that the prop sets replaces one default, such as `{ label: 'Username', name: 'username', type: 'text' }`
+- `identifier`: an email field (`{ label: 'Email', name: 'email', type: 'email' }`); each key that the prop sets replaces one default, such as `{ label: 'Username', name: 'username', type: 'text' }`; `false` omits the field, for an app that signs in with a password alone
 - `error`: a message rendered with `role="alert"`, which names the problem and the fix, such as "The email or password is incorrect. Check both and try again."
 - `isPending`: `false`; while `true`, the button reads `pendingLabel`, and a submit is blocked without calling `onSubmit`
 - `submitLabel`: "Sign in"
