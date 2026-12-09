@@ -1,6 +1,6 @@
 {
   "name": "@williamthorsen/sign-in-react",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "description": "Sign-in and password-reset forms and a password field for browser apps, independent of any auth service",
   "keywords": [

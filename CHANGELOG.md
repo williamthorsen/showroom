@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.12.0 — 2026-12-09
+
+### 🎉 Features
+
+- Adds a `notice` prop to `SignInForm`, which renders a message that is not an error, such as "The password was reset. Sign in with the new one.", in a `role="status"` box inside the form, colored by the new `--sign-in-info` and `--sign-in-info-surface` tokens. (#61)
+
 ## 0.11.0 — 2026-12-09
 
 ### 🎉 Features

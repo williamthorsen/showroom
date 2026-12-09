@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.12.0",
+    "date": "2026-12-09",
+    "sections": [
+      {
+        "title": "🎉 Features",
+        "audience": "all",
+        "items": [
+          {
+            "description": "Adds a `notice` prop to `SignInForm`, which renders a message that is not an error, such as \"The password was reset. Sign in with the new one.\", in a `role=\"status\"` box inside the form, colored by the new `--sign-in-info` and `--sign-in-info-surface` tokens. (#61)",
+            "hash": "d0edcabeab1abcbc0f12e19c4fc4457265df466c",
+            "entry": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.11.0",
     "date": "2026-12-09",
     "sections": [
