@@ -2,6 +2,7 @@
 
 import { type ComponentProps, type ReactElement, type ReactNode, type SubmitEvent, useId } from 'react';
 
+import { isVisibleNode } from './is-visible-node.ts';
 import { WarningIcon } from './WarningIcon.tsx';
 
 export interface FormShellProps extends ComponentProps<'form'> {
@@ -75,12 +76,3 @@ export function FormShell({
     </form>
   );
 }
-
-// region | Helpers
-
-/** Reports whether React renders anything for the node, so that an empty error does not draw an empty alert. */
-function isVisibleNode(node: ReactNode): boolean {
-  return node !== undefined && node !== null && typeof node !== 'boolean' && node !== '';
-}
-
-// endregion | Helpers
