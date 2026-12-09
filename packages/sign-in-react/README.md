@@ -17,7 +17,7 @@ import '@williamthorsen/sign-in-react/styles.css';
 
 An app that writes its own sign-in screen tends to leave gaps: The password can't be shown while typing, the screen doesn't name the app, and the reveal control is a text button rather than the customary icon. This package provides a sign-in form with those details in place, and the two forms that reset a forgotten password. They render plain elements and post natively or through a handler, so an adapter for any auth service can drive them.
 
-React 19 is the only peer dependency (`^19.0.0`).
+React 19 is the only peer dependency (`^19.0.0`). The forms render in a React Server Component; `navigate` and `onSubmit` are functions, so they need a client component as the parent.
 
 ## SignInForm
 
