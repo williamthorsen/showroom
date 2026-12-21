@@ -52,3 +52,30 @@ git grep --untracked --line-number 'showroom-workspace-template' -- '<target>'
 ```
 
 A match in `src/__tests__/template.unit.test.ts` is expected, because that test compares the package's `name` against the scaffold's.
+
+## A package already published from another repository
+
+A package that moves here keeps its name, its version history on npm, and a trusted publisher that points at the other repository's workflow. Follow the steps above, with these differences, in this order.
+
+### Scaffold it excluded
+
+Scaffold the workspace before its source arrives, and keep it out of release processing until then: Keep `private: true` from the scaffold, and add `{ dir: '<dir>', shouldExclude: true }` to `workspaces` in `.config/release-kit.config.ts`. `private` alone does not suffice, because release-kit still tags a private workspace and writes its changelog ([Publishing](https://github.com/williamthorsen/node-monorepo-tools/blob/main/packages/release-kit/docs/publishing.md#publishability-filter)).
+
+### Continue from the published version
+
+Set `version` to the package's `latest` version on npm, rather than `0.0.0`, and check it again when the source arrives. Because no changelog here records that version, release-kit bumps from it on the first release here.
+
+Leave the other repository's `CHANGELOG.md` and `.meta/changelog.json` behind, and link to them from the README. A changelog that records the current version makes `prepare` stop until that version's tag exists here ([Adopting release-kit in a repo with untagged releases](https://github.com/williamthorsen/node-monorepo-tools/blob/main/packages/release-kit/docs/releasing.md#adopting-release-kit-in-a-repo-with-untagged-releases)), and pushing that tag starts `.github/workflows/publish.yaml` for a version that npm already has.
+
+### Move the trusted publisher
+
+npm keeps one trusted-publisher configuration per package, so this repository's `publish.yaml` replaces the other repository's workflow rather than joining it: `npm trust list <name>` gives the existing configuration's ID, `npm trust revoke --id <id> <name>` removes it, and `npm trust github <name> --repo williamthorsen/showroom --file publish.yaml` creates the new one ([Managing trusted publisher configurations](https://docs.npmjs.com/trusted-publishers#managing-trusted-publisher-configurations)). Each command needs an npm login with two-factor authentication.
+
+### Close the gap in publishing
+
+Neither repository can publish between the revoke and the create, and the other repository cannot publish at all once the create succeeds. Order the move so that no release is due in either period:
+
+1. Make the last release from the other repository.
+2. Retire the package there: Remove its workspace and add it to `retiredPackages` in that repository's release-kit config ([`RetiredPackage`](https://github.com/williamthorsen/node-monorepo-tools/blob/main/packages/release-kit/docs/configuration.md#retiredpackage)).
+3. Move the trusted publisher.
+4. Here, add the source, remove the `shouldExclude` entry and `private: true`, and release.
