@@ -14,6 +14,7 @@ const config = defineConfig({
       'scope:root': { color: '00ff96' },
       'scope:_workspace': { color: '00ff96' },
       'scope:astro': { color: '00ff96', archived: true },
+      'scope:build-info-react': { color: '00ff96' },
       'scope:readout': { color: '00ff96' },
       'scope:readout-journal': { color: '00ff96' },
       'scope:readout-react': { color: '00ff96' },
@@ -26,10 +27,10 @@ const config = defineConfig({
     },
   },
 
-  // Uncomment to exclude workspaces from release processing:
-  // workspaces: [
-  //   { dir: 'my-package', shouldExclude: true },
-  // ],
+  workspaces: [
+    // Excluded until its source moves in from node-monorepo-tools, which still publishes it.
+    { dir: 'build-info-react', shouldExclude: true },
+  ],
 
   // Formatting: prettier is auto-detected. Set formatCommand to override.
 

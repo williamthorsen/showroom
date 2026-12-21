@@ -1,0 +1,27 @@
+{
+  "name": "@williamthorsen/build-info-react",
+  "version": "0.2.4",
+  "private": true,
+  "description": "React components that render a build's identity: its label, commit link, and release notes",
+  "keywords": [
+    "build",
+    "react",
+    "version"
+  ],
+  "license": "ISC",
+  "author": "William Thorsen <william@thorsen.dev> (https://github.com/williamthorsen)",
+  "type": "module",
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "scripts": {
+    "build": ":"
+  },
+  "devDependencies": {
+    "@williamthorsen/nmr": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

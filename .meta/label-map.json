@@ -1,5 +1,5 @@
 {
-  "$schema": "https://github.com/williamthorsen/node-monorepo-tools/raw/change-grammar-v0.4.2/packages/change-grammar/schemas/label-map.json",
+  "$schema": "https://github.com/williamthorsen/node-monorepo-tools/raw/change-grammar-v0.5.0/packages/change-grammar/schemas/label-map.json",
   "types": {
     "feat": "feature",
     "drop": "removal",
@@ -19,6 +19,7 @@
   },
   "scopes": {
     "_workspace": "scope:_workspace",
+    "build-info-react": "scope:build-info-react",
     "readout": "scope:readout",
     "readout-journal": "scope:readout-journal",
     "readout-react": "scope:readout-react",
