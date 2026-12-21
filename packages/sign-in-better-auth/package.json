@@ -35,7 +35,8 @@
     "dist"
   ],
   "scripts": {
-    "prepare": "nmr-compile"
+    "prepare": "nmr-compile",
+    "prepublishOnly": "nmr build"
   },
   "devDependencies": {
     "@testing-library/react": "catalog:",
