@@ -27,11 +27,6 @@ const config = defineConfig({
     },
   },
 
-  workspaces: [
-    // Excluded until its source moves in from node-monorepo-tools, which still publishes it.
-    { dir: 'build-info-react', shouldExclude: true },
-  ],
-
   // Formatting: prettier is auto-detected. Set formatCommand to override.
 
   // Uncomment to override the default version patterns:
