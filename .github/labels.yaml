@@ -98,6 +98,9 @@
   color: 00ff96
   description: ''
   archived: true
+- name: scope:build-info-react
+  color: 00ff96
+  description: ''
 - name: scope:readout
   color: 00ff96
   description: ''
