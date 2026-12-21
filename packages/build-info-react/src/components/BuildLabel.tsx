@@ -1,6 +1,7 @@
 import { type BuildInfo, getBuildLabelParts, getCommitUrl } from '@williamthorsen/build-info';
 import type { ReactElement } from 'react';
 
+import { CommitSha } from './CommitSha.tsx';
 import { joinClassNames } from './joinClassNames.ts';
 
 export interface BuildLabelProps {
@@ -28,13 +29,7 @@ export function BuildLabel({ info, shouldShowEnvironment = false, className }: B
       {shortSha !== undefined && (
         <>
           {SEPARATOR}
-          {commitUrl === undefined ? (
-            <span className="build-info-commit">{shortSha}</span>
-          ) : (
-            <a className="build-info-commit" href={commitUrl}>
-              {shortSha}
-            </a>
-          )}
+          <CommitSha shortSha={shortSha} href={commitUrl} />
         </>
       )}
       {SEPARATOR}
