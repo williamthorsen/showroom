@@ -1,27 +1,58 @@
 {
   "name": "@williamthorsen/build-info-react",
   "version": "0.2.4",
-  "private": true,
+  "private": false,
   "description": "React components that render a build's identity: its label, commit link, and release notes",
   "keywords": [
     "build",
     "react",
     "version"
   ],
+  "homepage": "https://github.com/williamthorsen/showroom/tree/main/packages/build-info-react#readme",
+  "bugs": {
+    "url": "https://github.com/williamthorsen/showroom/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/williamthorsen/showroom.git",
+    "directory": "packages/build-info-react"
+  },
   "license": "ISC",
   "author": "William Thorsen <william@thorsen.dev> (https://github.com/williamthorsen)",
+  "sideEffects": false,
   "type": "module",
-  "imports": {
-    "#src/*": "./src/*"
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "types": "./dist/esm/index.d.ts"
+    }
   },
+  "files": [
+    ".meta/changelog.json",
+    "CHANGELOG.md",
+    "dist"
+  ],
   "scripts": {
-    "build": ":"
+    "prepare": "nmr-compile"
+  },
+  "dependencies": {
+    "@williamthorsen/build-info": "0.4.3"
   },
   "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "@williamthorsen/nmr": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "vitest": "catalog:"
   },
+  "peerDependencies": {
+    "react": "^19"
+  },
   "engines": {
-    "node": ">=24"
+    "node": ">=24.16.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
