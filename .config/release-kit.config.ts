@@ -26,10 +26,10 @@ const config = defineConfig({
     },
   },
 
-  // Uncomment to exclude workspaces from release processing:
-  // workspaces: [
-  //   { dir: 'my-package', shouldExclude: true },
-  // ],
+  workspaces: [
+    // Excluded until its source moves in from node-monorepo-tools, which still publishes it.
+    { dir: 'build-info-react', shouldExclude: true },
+  ],
 
   // Formatting: prettier is auto-detected. Set formatCommand to override.
 
