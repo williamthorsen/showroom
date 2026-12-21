@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.13.0 — 2026-12-21
+
+### 🎉 Features
+
+- Moves the source of `@williamthorsen/build-info-react` into this repository with its components unchanged, and adds the package to this repository's releases, which continue from the published 0.2.4. (#71)
+- Adds the `AboutView` component, which renders the app's name as a heading, the build's version, short commit, build time, and environment as a description list, the release notes when `shouldShowReleaseNotes` is set, and the app's own `children`, inside a container that the app supplies, such as a popover or a dialog. (#72)
+
+### 🏗️ Internal features
+
+- Adds the empty, private `build-info-react` workspace, scaffolded from `_workspace` with the published package's name and its current npm version, 0.2.4, and registers its `scope:build-info-react` label. (#70)
+
+### ⚙️ Tooling
+
+- Excludes `build-info-react` from release processing in `.config/release-kit.config.ts`, because release-kit still tags a workspace that is only marked `private`. (#70)
+- Updates the default required checks of `protect` to the legs of both code-quality jobs, the `(Node 24)` runs included, and derives the unit test's expected contexts from every job in the workflow, so that a change to the job split fails the test. (#73)
+- Deletes the `lint:shell` override and `.config/nmr.config.ts`, which contained nothing else, so that nmr's built-in `lint:shell` runs instead. (#73)
+- Adds a `prepublishOnly` script that runs `nmr build` to every publishable package, so that a package published without a prior build still contains its output. (#73)
+
+### 👷 CI
+
+- Moves `.github/workflows/code-quality.yaml` to the `workflow/code-quality-pnpm-v8` pointer tag and replaces the `code-quality-node-24` job with `code-quality-runtime`, which runs `build` and `test` on the version that `.tool-versions` pins and again on Node 24 through the `node-floor-version` input. (#73)
+
+### 📦 Dependencies
+
+- Upgrades `fast-check` from 4.11.0 to 5.0.1 in `tank`, and adapts the balance property test to it by switching to a namespace import and awaiting `fc.assert`, which returns a promise in version 5. (#67)
+- Upgrades the root `eslint` devDependency from 10.16.0 to 10.17.0. (#69)
+- Removes the root `typescript-eslint` devDependency, which none of the root's files import, and leaves `@williamthorsen/eslint-config-typescript` to install the version that it declares. (#69)
+
+### 📚 Documentation
+
+- Adds a section to `docs/new-package.md` on moving a package that npm already publishes from another repository: continuing from its published version, leaving its old changelogs behind, moving its trusted publisher with `npm trust`, and ordering the steps so that a release does not fall due while neither repository can publish. (#70)
+
 ## 0.12.0 — 2026-12-09
 
 ### 🎉 Features

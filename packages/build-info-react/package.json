@@ -1,6 +1,6 @@
 {
   "name": "@williamthorsen/build-info-react",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "private": false,
   "description": "React components that render a build's identity: its label, commit link, release notes, and About view",
   "keywords": [

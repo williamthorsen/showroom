@@ -1,5 +1,27 @@
 [
   {
+    "version": "0.4.1",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "title": "⚙️ Tooling",
+        "audience": "dev",
+        "items": [
+          {
+            "description": "Adds a `prepublishOnly` script that runs `nmr build` to every publishable package, so that a package published without a prior build still contains its output. (#73)",
+            "hash": "1da1712d5acbcf776f46a7c5b2cbf5468665ef93",
+            "entry": 4
+          }
+        ]
+      },
+      {
+        "title": "📦 Dependencies",
+        "audience": "dev",
+        "items": [{ "description": "Bumped `@williamthorsen/tank` to 0.4.1" }]
+      }
+    ]
+  },
+  {
     "version": "0.4.0",
     "date": "2026-11-26",
     "sections": [

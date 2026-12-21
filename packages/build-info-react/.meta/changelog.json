@@ -1,0 +1,46 @@
+[
+  {
+    "version": "0.3.0",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "title": "🎉 Features",
+        "audience": "all",
+        "items": [
+          {
+            "description": "Moves the source of `@williamthorsen/build-info-react` into this repository with its components unchanged, and adds the package to this repository's releases, which continue from the published 0.2.4. (#71)",
+            "hash": "a6df76078892a0cd0482166f991dc9c81943ee61",
+            "entry": 1
+          },
+          {
+            "description": "Adds the `AboutView` component, which renders the app's name as a heading, the build's version, short commit, build time, and environment as a description list, the release notes when `shouldShowReleaseNotes` is set, and the app's own `children`, inside a container that the app supplies, such as a popover or a dialog. (#72)",
+            "hash": "1f25eaac6531be7af33ec99ea83b8335e30f39ae",
+            "entry": 1
+          }
+        ]
+      },
+      {
+        "title": "🏗️ Internal features",
+        "audience": "dev",
+        "items": [
+          {
+            "description": "Adds the empty, private `build-info-react` workspace, scaffolded from `_workspace` with the published package's name and its current npm version, 0.2.4, and registers its `scope:build-info-react` label. (#70)",
+            "hash": "d7394d79459c3ea453cd6d0f250b05174458c5fa",
+            "entry": 1
+          }
+        ]
+      },
+      {
+        "title": "⚙️ Tooling",
+        "audience": "dev",
+        "items": [
+          {
+            "description": "Adds a `prepublishOnly` script that runs `nmr build` to every publishable package, so that a package published without a prior build still contains its output. (#73)",
+            "hash": "1da1712d5acbcf776f46a7c5b2cbf5468665ef93",
+            "entry": 4
+          }
+        ]
+      }
+    ]
+  }
+]

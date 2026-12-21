@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.4.1 — 2026-12-21
+
+### ⚙️ Tooling
+
+- Adds a `prepublishOnly` script that runs `nmr build` to every publishable package, so that a package published without a prior build still contains its output. (#73)
+
+### 📦 Dependencies
+
+- Bumped `@williamthorsen/tank` to 0.4.1
+
 ## 0.4.0 — 2026-11-26
 
 ### 🎉 Features

@@ -1,5 +1,107 @@
 [
   {
+    "version": "0.13.0",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "title": "🎉 Features",
+        "audience": "all",
+        "items": [
+          {
+            "description": "Moves the source of `@williamthorsen/build-info-react` into this repository with its components unchanged, and adds the package to this repository's releases, which continue from the published 0.2.4. (#71)",
+            "hash": "a6df76078892a0cd0482166f991dc9c81943ee61",
+            "entry": 1
+          },
+          {
+            "description": "Adds the `AboutView` component, which renders the app's name as a heading, the build's version, short commit, build time, and environment as a description list, the release notes when `shouldShowReleaseNotes` is set, and the app's own `children`, inside a container that the app supplies, such as a popover or a dialog. (#72)",
+            "hash": "1f25eaac6531be7af33ec99ea83b8335e30f39ae",
+            "entry": 1
+          }
+        ]
+      },
+      {
+        "title": "🏗️ Internal features",
+        "audience": "dev",
+        "items": [
+          {
+            "description": "Adds the empty, private `build-info-react` workspace, scaffolded from `_workspace` with the published package's name and its current npm version, 0.2.4, and registers its `scope:build-info-react` label. (#70)",
+            "hash": "d7394d79459c3ea453cd6d0f250b05174458c5fa",
+            "entry": 1
+          }
+        ]
+      },
+      {
+        "title": "⚙️ Tooling",
+        "audience": "dev",
+        "items": [
+          {
+            "description": "Excludes `build-info-react` from release processing in `.config/release-kit.config.ts`, because release-kit still tags a workspace that is only marked `private`. (#70)",
+            "hash": "d7394d79459c3ea453cd6d0f250b05174458c5fa",
+            "entry": 2
+          },
+          {
+            "description": "Updates the default required checks of `protect` to the legs of both code-quality jobs, the `(Node 24)` runs included, and derives the unit test's expected contexts from every job in the workflow, so that a change to the job split fails the test. (#73)",
+            "hash": "1da1712d5acbcf776f46a7c5b2cbf5468665ef93",
+            "entry": 2
+          },
+          {
+            "description": "Deletes the `lint:shell` override and `.config/nmr.config.ts`, which contained nothing else, so that nmr's built-in `lint:shell` runs instead. (#73)",
+            "hash": "1da1712d5acbcf776f46a7c5b2cbf5468665ef93",
+            "entry": 3
+          },
+          {
+            "description": "Adds a `prepublishOnly` script that runs `nmr build` to every publishable package, so that a package published without a prior build still contains its output. (#73)",
+            "hash": "1da1712d5acbcf776f46a7c5b2cbf5468665ef93",
+            "entry": 4
+          }
+        ]
+      },
+      {
+        "title": "👷 CI",
+        "audience": "dev",
+        "items": [
+          {
+            "description": "Moves `.github/workflows/code-quality.yaml` to the `workflow/code-quality-pnpm-v8` pointer tag and replaces the `code-quality-node-24` job with `code-quality-runtime`, which runs `build` and `test` on the version that `.tool-versions` pins and again on Node 24 through the `node-floor-version` input. (#73)",
+            "hash": "1da1712d5acbcf776f46a7c5b2cbf5468665ef93",
+            "entry": 1
+          }
+        ]
+      },
+      {
+        "title": "📦 Dependencies",
+        "audience": "dev",
+        "items": [
+          {
+            "description": "Upgrades `fast-check` from 4.11.0 to 5.0.1 in `tank`, and adapts the balance property test to it by switching to a namespace import and awaiting `fc.assert`, which returns a promise in version 5. (#67)",
+            "hash": "da2a025f3422a0ba06e72364d14ccd4d0d178103",
+            "entry": 1
+          },
+          {
+            "description": "Upgrades the root `eslint` devDependency from 10.16.0 to 10.17.0. (#69)",
+            "hash": "eb817b2dbc62def82aab114e7a8cda8b8df27f15",
+            "entry": 1
+          },
+          {
+            "description": "Removes the root `typescript-eslint` devDependency, which none of the root's files import, and leaves `@williamthorsen/eslint-config-typescript` to install the version that it declares. (#69)",
+            "hash": "eb817b2dbc62def82aab114e7a8cda8b8df27f15",
+            "entry": 2
+          }
+        ]
+      },
+      {
+        "title": "📚 Documentation",
+        "audience": "dev",
+        "items": [
+          {
+            "description": "Adds a section to `docs/new-package.md` on moving a package that npm already publishes from another repository: continuing from its published version, leaving its old changelogs behind, moving its trusted publisher with `npm trust`, and ordering the steps so that a release does not fall due while neither repository can publish. (#70)",
+            "hash": "d7394d79459c3ea453cd6d0f250b05174458c5fa",
+            "entry": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.12.0",
     "date": "2026-12-09",
     "sections": [
