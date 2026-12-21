@@ -7,7 +7,7 @@
 ## Project structure
 
 - `packages/_workspace` — scaffold for a new package (no-op build)
-- `packages/build-info-react` — `@williamthorsen/build-info-react`: React components that render a build's identity; empty and excluded from release processing until its source moves in from node-monorepo-tools
+- `packages/build-info-react` — `@williamthorsen/build-info-react`: React components that render a build's identity: its label, commit link, and release notes
 - `packages/readout` — `@williamthorsen/readout`: the result type, its redacting JSON serializer, DOM embedding, and typed renderers
 - `packages/readout-journal` — `@williamthorsen/readout-journal`: a journal of domain events derived from state transitions, and its sentence renderers
 - `packages/readout-react` — `@williamthorsen/readout-react`: React components over both: a copy button, a JSON view, the structured view of a readout, and the journal drawer
