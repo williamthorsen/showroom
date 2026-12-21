@@ -63,7 +63,7 @@ Scaffold the workspace before its source arrives, and keep it out of release pro
 
 ### Continue from the published version
 
-Set `version` to the package's `latest` version on npm, rather than `0.0.0`, and check it again when the source arrives. Because no changelog here records that version, release-kit bumps from it on the first release here.
+Set `version` to the package's `latest` version on npm, rather than `0.0.0`, and check it again when the source arrives. Because this repository's changelogs do not record that version, release-kit bumps from it on the first release here.
 
 Leave the other repository's `CHANGELOG.md` and `.meta/changelog.json` behind, and link to them from the README. A changelog that records the current version makes `prepare` stop until that version's tag exists here ([Adopting release-kit in a repo with untagged releases](https://github.com/williamthorsen/node-monorepo-tools/blob/main/packages/release-kit/docs/releasing.md#adopting-release-kit-in-a-repo-with-untagged-releases)), and pushing that tag starts `.github/workflows/publish.yaml` for a version that npm already has.
 
@@ -73,7 +73,7 @@ npm keeps one trusted-publisher configuration per package, so this repository's 
 
 ### Close the gap in publishing
 
-Neither repository can publish between the revoke and the create, and the other repository cannot publish at all once the create succeeds. Order the move so that no release is due in either period:
+Neither repository can publish between the revoke and the create, and the other repository cannot publish at all once the create succeeds. Order the move so that every release falls outside both periods:
 
 1. Make the last release from the other repository.
 2. Retire the package there: Remove its workspace and add it to `retiredPackages` in that repository's release-kit config ([`RetiredPackage`](https://github.com/williamthorsen/node-monorepo-tools/blob/main/packages/release-kit/docs/configuration.md#retiredpackage)).
