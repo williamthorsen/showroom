@@ -28,7 +28,7 @@ Scripts are run with `nmr`, a workspace bin. For the bare `nmr` command to resol
 ## Packages
 
 - `_workspace`: scaffold for a new package. To start one from it, follow [Starting a package from the scaffold](docs/new-package.md).
-- [`build-info-react`](packages/build-info-react/README.md): React components that render a build's identity: its label, commit link, and release notes.
+- [`build-info-react`](packages/build-info-react/README.md): React components that render a build's identity: its label, commit link, release notes, and About view.
 - [`readout`](packages/readout/README.md): the result type, its redacting JSON serializer, DOM embedding, and typed renderers.
 - [`readout-journal`](packages/readout-journal/README.md): a journal of domain events derived from state transitions, and its sentence renderers.
 - [`readout-react`](packages/readout-react/README.md): React components over both: a copy button, a JSON view, the structured view of a readout, and the journal drawer.
