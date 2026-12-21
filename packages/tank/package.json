@@ -39,6 +39,7 @@
   ],
   "scripts": {
     "prepare": "nmr-compile",
+    "prepublishOnly": "nmr build",
     "typecheck:post": "tsgo --noEmit --project tsconfig.src.json"
   },
   "devDependencies": {

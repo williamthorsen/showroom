@@ -40,7 +40,8 @@
   ],
   "scripts": {
     "dev": "vite playground",
-    "prepare": "nmr-compile"
+    "prepare": "nmr-compile",
+    "prepublishOnly": "nmr build"
   },
   "dependencies": {
     "@williamthorsen/readout": "workspace:*",

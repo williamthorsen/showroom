@@ -33,7 +33,8 @@
     "dist"
   ],
   "scripts": {
-    "prepare": "nmr-compile"
+    "prepare": "nmr-compile",
+    "prepublishOnly": "nmr build"
   },
   "dependencies": {
     "@williamthorsen/build-info": "0.4.3"

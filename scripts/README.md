@@ -29,13 +29,13 @@ Run `protect` once per repository after CI is set up, and re-run it whenever the
 
 #### Options
 
-| Option            | Commands          | Description                                                                                                                                                                                                                       |
-| ----------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--checks <a,b>`  | `protect`         | Checks to require, as shorthands resolved against the repo's real check names (a unique match is required). Default: the code-quality legs, `code-quality / build`, `/ lint`, `/ shell`, `/ static`, `/ test`, and `/ workflows`. |
-| `--ref <ref>`     | `list`, `protect` | Reference commit for check discovery — a sha or a `#PR` (e.g. `--ref '#123'`). Default: `main`.                                                                                                                                   |
-| `--dry-run`       | `protect`         | Print the intended API calls and payloads without applying them.                                                                                                                                                                  |
-| `--allow-unknown` | `protect`         | Require checks without validating them against observed names (for a check that has not been observed yet).                                                                                                                       |
-| `-h`, `--help`    | all               | Show help.                                                                                                                                                                                                                        |
+| Option            | Commands          | Description                                                                                                                                                                                                                              |
+| ----------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--checks <a,b>`  | `protect`         | Checks to require, as shorthands resolved against the repo's real check names (a unique match is required). Default: the legs of every job in `.github/workflows/code-quality.yaml`, the Node-floor runs included, which `--help` lists. |
+| `--ref <ref>`     | `list`, `protect` | Reference commit for check discovery — a sha or a `#PR` (e.g. `--ref '#123'`). Default: `main`.                                                                                                                                          |
+| `--dry-run`       | `protect`         | Print the intended API calls and payloads without applying them.                                                                                                                                                                         |
+| `--allow-unknown` | `protect`         | Require checks without validating them against observed names (for a check that has not been observed yet).                                                                                                                              |
+| `-h`, `--help`    | all               | Show help.                                                                                                                                                                                                                               |
 
 ### What `protect` sets
 
