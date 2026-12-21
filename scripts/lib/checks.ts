@@ -3,14 +3,19 @@
 
 import { z } from 'zod';
 
-/** Contexts reported by the `code-quality` workflow's legs; a test pins them to `.github/workflows/code-quality.yaml`. */
+/**
+ * Contexts reported by the legs of every job in `.github/workflows/code-quality.yaml`, the Node-floor runs included; a
+ * test pins them to that file.
+ */
 export const DEFAULT_CHECKS = [
-  'code-quality / build',
   'code-quality / lint',
   'code-quality / shell',
   'code-quality / static',
-  'code-quality / test',
   'code-quality / workflows',
+  'code-quality-runtime / build',
+  'code-quality-runtime / build (Node 24)',
+  'code-quality-runtime / test',
+  'code-quality-runtime / test (Node 24)',
 ];
 
 export interface DiscoveredRun {

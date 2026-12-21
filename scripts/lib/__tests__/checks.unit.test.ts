@@ -17,8 +17,8 @@ import {
 const AVAILABLE = ['audit / pr-audit', 'audit / scheduled-audit', 'code-quality / Code quality', 'e2e'];
 
 describe('DEFAULT_CHECKS', () => {
-  it('names one context per leg that the code-quality workflow declares', () => {
-    expect(DEFAULT_CHECKS).toEqual(readWorkflowLegNames().map((name) => `code-quality / ${name}`));
+  it('names one context per leg run that the code-quality workflow declares', () => {
+    expect(DEFAULT_CHECKS).toEqual(readWorkflowContexts());
   });
 });
 
@@ -167,16 +167,29 @@ describe(resolveChecks, () => {
 
 // region | Helpers
 
-/** Reads the leg names from the `check-commands` input of `.github/workflows/code-quality.yaml`. */
-function readWorkflowLegNames(): string[] {
+/**
+ * Derives the sorted contexts of every `check-commands` leg in `.github/workflows/code-quality.yaml`, adding the
+ * `<name> (Node <version>)` run of each leg whose job sets `node-floor-version`.
+ */
+function readWorkflowContexts(): string[] {
   const workflowUrl = new URL('../../../.github/workflows/code-quality.yaml', import.meta.url);
-  const workflow = z
-    .object({ jobs: z.object({ 'code-quality': z.object({ with: z.object({ 'check-commands': z.string() }) }) }) })
-    .parse(parse(readFileSync(workflowUrl, 'utf8')));
-  const legs = z
-    .array(z.object({ name: z.string() }))
-    .parse(JSON.parse(workflow.jobs['code-quality'].with['check-commands']));
-  return legs.map((leg) => leg.name);
+  const jobSchema = z.object({
+    with: z.object({ 'check-commands': z.string().optional(), 'node-floor-version': z.string().optional() }).optional(),
+  });
+  const workflow = z.object({ jobs: z.record(z.string(), jobSchema) }).parse(parse(readFileSync(workflowUrl, 'utf8')));
+  const contexts = Object.entries(workflow.jobs).flatMap(([jobId, job]) => {
+    const commands = job.with?.['check-commands'];
+    if (commands === undefined) {
+      return [];
+    }
+    const floorVersion = job.with?.['node-floor-version'];
+    const legs = z.array(z.object({ name: z.string() })).parse(JSON.parse(commands));
+    return legs.flatMap((leg) => {
+      const context = `${jobId} / ${leg.name}`;
+      return floorVersion === undefined ? context : [context, `${context} (Node ${floorVersion})`];
+    });
+  });
+  return contexts.toSorted((a, b) => a.localeCompare(b));
 }
 
 // endregion | Helpers
