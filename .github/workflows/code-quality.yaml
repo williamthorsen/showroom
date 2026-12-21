@@ -22,26 +22,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The two jobs together run every constituent of `nmr ci`, plus `nmr lint:shell`.
   code-quality:
-    uses: williamthorsen/.github/.github/workflows/code-quality-pnpm-workflow.yaml@v8
-    # The legs together run every constituent of `nmr ci`, plus `shellcheck`. Build runs in a leg of
-    # its own: no other leg reads its output, and it is the longest check.
+    uses: williamthorsen/.github/.github/workflows/code-quality-pnpm-workflow.yaml@workflow/code-quality-pnpm-v8
+    # Checks whose result does not depend on the Node.js runtime, run once on the pinned version.
     with:
       check-commands: >-
         [
-          { "name": "build", "command": "pnpm exec nmr build" },
           { "name": "lint", "command": "pnpm exec nmr lint:strict" },
           { "name": "shell", "command": "pnpm exec nmr lint:shell" },
           { "name": "static", "command": "pnpm exec nmr typecheck && pnpm exec nmr fmt:check" },
-          { "name": "test", "command": "pnpm exec nmr test" },
           { "name": "workflows", "command": "pnpm exec nmr lint:workflows" }
         ]
-      shellcheck-version: '0.11.0'
 
-  code-quality-node-24:
-    uses: williamthorsen/.github/.github/workflows/code-quality-pnpm-workflow.yaml@v8
-    # Holds the published packages' `engines.node` floor of `>=24`. Only build and test depend on the
-    # Node.js runtime; the other checks run once, in the job above.
+  code-quality-runtime:
+    uses: williamthorsen/.github/.github/workflows/code-quality-pnpm-workflow.yaml@workflow/code-quality-pnpm-v8
+    # Build and test run on the pinned version and again on the published packages' `engines.node` floor of `>=24`.
+    # Build runs in a leg of its own: no other leg reads its output, and it is the longest check.
     with:
       check-commands: >-
         [
@@ -49,4 +46,4 @@ jobs:
           { "name": "test", "command": "pnpm exec nmr test" }
         ]
       lint-workflows: false
-      node-version: '24'
+      node-floor-version: '24'
