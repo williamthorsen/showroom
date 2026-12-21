@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { applyReserve, applySettle, type BalanceState, projectBalance } from '../balance.ts';
@@ -13,8 +13,8 @@ const amountArbitrary = fc.double({ min: 0, max: config.capacity, noNaN: true })
 const operationArbitrary = fc.record({ at: timeArbitrary, reserved: amountArbitrary, actual: amountArbitrary });
 
 describe('reserve and settle interleaved at arbitrary times', () => {
-  it('keep the balance between the floor and the capacity, and never move the stored time backwards', () => {
-    fc.assert(
+  it('keep the balance between the floor and the capacity, and never move the stored time backwards', async () => {
+    await fc.assert(
       fc.property(fc.array(operationArbitrary, { maxLength: 50 }), (operations) => {
         let state: BalanceState | undefined;
         for (const { at, reserved, actual } of operations) {
@@ -35,13 +35,13 @@ describe('reserve and settle interleaved at arbitrary times', () => {
     );
   });
 
-  it('never credit more refill than the time between the first write and the latest time seen', () => {
+  it('never credit more refill than the time between the first write and the latest time seen', async () => {
     // An actual consumption at most the reserved amount keeps the floor out of play, so every deduction is recorded.
     const consumptionArbitrary = fc
       .record({ at: timeArbitrary, reserved: amountArbitrary, fraction: fc.double({ min: 0, max: 1, noNaN: true }) })
       .map(({ at, reserved, fraction }) => ({ at, reserved, actual: reserved * fraction }));
 
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(consumptionArbitrary, { minLength: 1, maxLength: 50 }), (operations) => {
         let state: BalanceState | undefined;
         let firstWriteAt: number | undefined;
