@@ -50,11 +50,13 @@ describe(Terminal, () => {
   });
 
   it('sends typed input as UTF-8 bytes and binary input as one byte per character', () => {
+    // U+0080 is the lowest code point that UTF-8 encodes as two bytes.
+    const paddingCharacter = '\u{80}';
     const fake = createFakeTransport();
     render(<Terminal transport={fake.transport} />);
 
     FakeXterm.latest().emitData('é');
-    FakeXterm.latest().emitBinary('\u{80}ÿ');
+    FakeXterm.latest().emitBinary(`${paddingCharacter}ÿ`);
 
     expect(fake.sent.map((data) => [...data])).toStrictEqual([
       [0xc3, 0xa9],
