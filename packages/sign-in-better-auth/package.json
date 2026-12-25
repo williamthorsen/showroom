@@ -45,7 +45,7 @@
     "@types/react-dom": "catalog:",
     "@williamthorsen/nmr": "catalog:",
     "@williamthorsen/sign-in-react": "workspace:*",
-    "better-auth": "1.7.31",
+    "better-auth": "1.7.32",
     "react": "catalog:",
     "react-dom": "catalog:",
     "vitest": "catalog:"
